@@ -1,11 +1,54 @@
+/* Inter Latin 子集，按上线规范走 CDN；中文按字体栈回退到系统字体 */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://gcdn-cdn.grapecity.com.cn/fonts/Inter-4.1/web/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://gcdn-cdn.grapecity.com.cn/fonts/Inter-4.1/web/Inter-SemiBold.woff2") format("woff2");
+}
+
+html,
 body {
-  height: 100vh;
   margin: 0;
   padding: 0;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: #fff;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+/* SpreadJS 单元格编辑器的输入层，字体跟页面对齐 */
+[gcuielement="gcEditingInput"] {
+  font-family: var(--font-sans) !important;
+}
+
 /* ---------- 设计变量 ---------- */
 :root {
+  --font-sans: "Inter", "Microsoft YaHei", "微软雅黑", -apple-system, BlinkMacSystemFont,
+    "Noto Sans", "Liberation Sans", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+
   --brand-color: #95106b;
   --brand-color-dark: #770d56;
   --brand-gradient: linear-gradient(180deg, #8e0e64 0%, #6e0a4c 100%);
@@ -22,6 +65,7 @@ body {
 
 /* Element Plus 主题色，跟随品牌紫红。:root:root 提高优先级，避免被组件样式覆盖 */
 :root:root {
+  --el-font-family: var(--font-sans);
   --el-color-primary: #95106b;
   --el-color-primary-rgb: 149, 16, 107;
   --el-color-primary-light-3: #b55897;
@@ -33,9 +77,11 @@ body {
   --el-border-radius-base: 6px;
 }
 
-/* ---------- 布局 ---------- */
+/* ---------- 布局：body 纵向 flex，.app-body 占满头部以下空间 ---------- */
 #app {
-  height: calc(100vh - 100px);
+  flex: 1;
+  min-width: 0;
+  height: 100%;
 }
 
 .common-layout,

@@ -1,6 +1,5 @@
 <template>
     <el-config-provider :size="size" :z-index="zIndex" :locale="locale">
-      <common-header></common-header>
       <div class="common-layout">
         <el-container>
           <aside-menu  v-if="router.currentRoute.value.path&&router.currentRoute.value.path!='/fill'"/>
@@ -18,7 +17,6 @@
   import { defineComponent, reactive, toRefs,defineAsyncComponent } from 'vue'
   import { ElConfigProvider } from 'element-plus'
   import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-  import CommonHeader from '../views/CommonHeader.vue'
   import LoadingView from "../views/LoadingView.vue"
   const AsideMenu = defineAsyncComponent(() => import("../views/AsideMenu.vue"))
   const OnlineDesigner = () => import("../components/OnlineDesigner.vue")
@@ -28,7 +26,6 @@
     components: {
       ElConfigProvider,
       OnlineDesigner,
-      CommonHeader,
       LoadingView,
       AsideMenu
     },

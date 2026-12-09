@@ -18,6 +18,7 @@
 | Vite 4 | 开发与构建 |
 | Element Plus | 菜单、表格、弹窗、表单控件 |
 | SpreadJS 19.2.3 | 表格内核、Designer、打印、PDF、透视表等插件，通过 CDN 引入 |
+| Inter / 系统中文回退 | 拉丁字体 Inter 走字体 CDN，中文回退到微软雅黑、苹方、Noto Sans CJK |
 | localforage | IndexedDB 封装，存任务与填报数据 |
 | vue-esign | 手写签名画板 |
 | driver.js | 页面引导脚本（`src/utils/intro.js`，当前未挂到页面） |
@@ -55,8 +56,10 @@ npm run preview   # 本地预览构建结果
 
 ```
 .
-├─ index.html                 # SpreadJS 19.2.3 CDN 资源、中文文化设置、统计脚本
+├─ index.html                 # 通用头部、SpreadJS 19.2.3 CDN 资源、统计脚本
 ├─ public/
+│  ├─ site-header.css         # 官网通用头部样式（来自 _shared/site-header）
+│  ├─ spjs_logo.png           # 通用头部 Logo
 │  └─ templates/              # 预置模板 cost.json / sales.json
 ├─ src/
 │  ├─ components/
@@ -66,7 +69,6 @@ npm run preview   # 本地预览构建结果
 │  │  └─ commonDialog.vue     # 通用确认弹窗（预留）
 │  ├─ views/
 │  │  ├─ PcView.vue           # 整体布局
-│  │  ├─ CommonHeader.vue     # 顶部导航
 │  │  └─ AsideMenu.vue        # 左侧业务菜单
 │  ├─ config/
 │  │  ├─ baseSetting.js       # 预算类型、流程节点、业务菜单
@@ -74,10 +76,11 @@ npm run preview   # 本地预览构建结果
 │  ├─ models/                 # TaskData / BusinessType，任务与模板读写
 │  ├─ utils/
 │  │  ├─ common.js            # 设计器定制、下发、填报、提交、签名
+│  │  ├─ spreadFont.js        # SpreadJS 主题/单元格/编辑器字体统一
 │  │  ├─ dbManager.js         # 填报记录读写
 │  │  ├─ intro.js             # driver.js 引导步骤
 │  │  └─ processData.js       # 生成模拟实际数据
-│  ├─ style.css               # 全局变量、布局、Element Plus 主题色
+│  ├─ style.css               # 字体栈、全局变量、布局、Element Plus 主题色
 │  └─ router/index.js
 └─ vite.config.js
 ```
@@ -88,6 +91,8 @@ npm run preview   # 本地预览构建结果
 - **管理员标识**：`src/config/constantValue.js` 中的 `ADMIN`，默认 `'admin'`。填报链接里的 `user=admin` 即管理员视角。
 - **模板**：放在 `public/templates/`，文件名与预算类型值一致。首次加载后会缓存到 IndexedDB，修改模板文件后需要点 Ribbon 的「清除本地缓存」才会重新读取。
 - **主题色**：`src/style.css` 里的 CSS 变量，`--brand-color` 与 Element Plus 的 `--el-color-primary` 都指向 `#95106b`。侧边栏使用同一个色系的渐变。
+- **字体**：`src/style.css` 顶部通过 `@font-face` 引入 Inter 400/600（字体 CDN），`--font-sans` 定义中英文回退顺序；SpreadJS 的主题字体、模板单元格字体和单元格编辑框由 `src/utils/spreadFont.js` 统一，并在 `document.fonts.ready` 后重绘。字体 CDN 有防盗链，localhost 下会回退到系统字体，正式域名需复核一次。
+- **通用头部**：`index.html` 中直接使用 `_shared/site-header` 的标准结构和样式，配套 `public/site-header.css`、`public/spjs_logo.png`。修改时先改共享源文件再同步，不要单独改本项目的头部结构。
 - **生产路径**：`vite.config.js` 中 `base` 在生产环境为 `/spreadjs/demos/cases-budgeting`，部署到其他子路径时改这里。
 
 ## 数据存储

@@ -69,6 +69,7 @@ import { TaskData } from '../models';
 import baseSetting from '../config/baseSetting';
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import { applySpreadFont } from '../utils/spreadFont';
 let { budgetType,budgetStep } = baseSetting
 import {ADMIN} from "../config/constantValue"
 const router = useRouter()
@@ -107,6 +108,7 @@ const initSpread = (rowInfo) => {
     }
     let {fileJson} = rowInfo
     spread.fromJSON(JSON.parse(fileJson))
+    applySpreadFont(spread)
   },0)
 }
 

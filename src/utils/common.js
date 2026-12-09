@@ -1,6 +1,7 @@
 import { BusinessType, TaskData } from "../models"
 import { ElMessage,ElMessageBox } from "element-plus"
 import { clearAll } from './dbManager'
+import { applySpreadFont } from './spreadFont'
 import baseSetting from "../config/baseSetting"
 import 'element-plus/theme-chalk/el-message.css';
 import 'element-plus/theme-chalk/el-message-box.css';
@@ -98,6 +99,7 @@ const loadTemplate = async (designer,fileName,taskId) => {
     let spread = designer.getWorkbook()
     spread.suspendPaint()
     spread.fromJSON(template)
+    applySpreadFont(spread)
     bindInitialData(spread,fileName,taskId)
     spread.resumePaint()
     if (designer && template.designerBindingPathSchema) {
@@ -237,6 +239,7 @@ const budgetFill = async (spread,selectBudgetType,id,user) => {
     if(budgetRecord){
         let {fileJson} = budgetRecord
         spread.fromJSON(JSON.parse(fileJson))
+        applySpreadFont(spread)
         spread.options.scrollbarMaxAlign = true
         // 成本预算第一页为当前成本总预算,默认需要显示，后边sheet根据当前用户判定显示哪个部门
         if(user != ADMIN){
