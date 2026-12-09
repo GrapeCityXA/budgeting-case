@@ -22,7 +22,7 @@
                 <span>{{item.label}}</span>
             </el-menu-item>
             <div class="github-box">
-                <a href="https://github.com/SpreadJSHeor/budget-spreadjs" target="_blank">
+                <a href="https://github.com/GrapeCityXA/budgeting-case" target="_blank">
                     <img width="40" src="../assets/github.png" />
                 </a>
             </div>

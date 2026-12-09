@@ -103,22 +103,22 @@ const {budgetType} = baseSetting
 
 .distribute-icon {
   background: url("../assets/distribute.png");
-  background-size: 35px 35px;
+  background-size: cover;
 }
 
 .checksummary-icon {
   background: url("../assets/summary.png");
-  background-size: 35px 35px;
+  background-size: cover;
 }
 
 .save-template-icon {
   background: url("../assets/save.png");
-  background-size: 35px 35px;
+  background-size: cover;
 }
 
 .clear-local-icon {
   background: url("../assets/clear.png");
-  background-size: 35px 35px;
+  background-size: cover;
 }
 
 
