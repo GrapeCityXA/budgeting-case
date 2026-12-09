@@ -1,14 +1,18 @@
 
 <template>
   <div id="designer-container"></div>
-  <el-dialog v-model="distributeVisible" size="small" @open="initUser()" :show-close=false>
+  <el-dialog v-model="distributeVisible" width="720px" class="distribute-dialog" @open="initUser()" :show-close="false">
     <template #header>
-      <h4>下发预算编制</h4>
+      <h4 class="distribute-dialog__title">下发预算编制</h4>
     </template>
-    <el-table :data="users" :width="700">
+    <el-table :data="users" style="width: 100%">
       <el-table-column prop="userName" label="部门" width="180" />
       <el-table-column label="状态" width="300">
-        <template #default="scope"> {{ scope.row.status ? "已填报" : "未填报" }} </template>
+        <template #default="scope">
+          <el-tag :type="scope.row.status ? 'success' : 'info'" disable-transitions>
+            {{ scope.row.status ? "已填报" : "未填报" }}
+          </el-tag>
+        </template>
       </el-table-column>
       <el-table-column label="操作" width="180">
         <template #default="scope">
@@ -45,6 +49,7 @@ const {budgetType} = baseSetting
 
   const initUser = () => {
     // 打开下发模板时根据选中预算类型生成下发人员
+    users.value = []
     let sheetCount = spread.getSheetCount()
     for(let i=1;i<sheetCount;i++){
           users.value.push({
@@ -95,11 +100,17 @@ const {budgetType} = baseSetting
 
 <style>
 #designer-container {
-  height: calc(100vh - 110px);
-  margin:0;
-  padding:0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
+.distribute-dialog__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
 
 .distribute-icon {
   background: url("../assets/distribute.png");
@@ -120,13 +131,4 @@ const {budgetType} = baseSetting
   background: url("../assets/clear.png");
   background-size: cover;
 }
-
-
-/* dirver.js
-div#driver-page-overlay{
-  transition: all 0.2;
-}
-div#driver-highlighted-element-stage {
-  transition: all 0.2;
-} */
 </style>

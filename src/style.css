@@ -1,13 +1,82 @@
-body{
+body {
   height: 100vh;
   margin: 0;
-  padding: 0
+  padding: 0;
 }
 
-#app,.common-layout,.el-container{
+/* ---------- 设计变量 ---------- */
+:root {
+  --brand-color: #95106b;
+  --brand-color-dark: #770d56;
+  --brand-gradient: linear-gradient(180deg, #8e0e64 0%, #6e0a4c 100%);
+  --gold-color: #ffd04b;
+
+  --app-bg: #f4f5f8;
+  --card-bg: #ffffff;
+  --text-primary: #1f2329;
+  --text-secondary: #6b7280;
+  --border-color: #e8eaef;
+  --card-radius: 12px;
+  --card-shadow: 0 2px 12px rgba(31, 35, 41, 0.06);
+}
+
+/* Element Plus 主题色，跟随品牌紫红。:root:root 提高优先级，避免被组件样式覆盖 */
+:root:root {
+  --el-color-primary: #95106b;
+  --el-color-primary-rgb: 149, 16, 107;
+  --el-color-primary-light-3: #b55897;
+  --el-color-primary-light-5: #ca88b5;
+  --el-color-primary-light-7: #dfb7d3;
+  --el-color-primary-light-8: #eacfe1;
+  --el-color-primary-light-9: #f4e7f0;
+  --el-color-primary-dark-2: #770d56;
+  --el-border-radius-base: 6px;
+}
+
+/* ---------- 布局 ---------- */
+#app {
   height: calc(100vh - 100px);
 }
-.el-main{
+
+.common-layout,
+.common-layout .el-container {
+  height: 100%;
+}
+
+.el-main {
   padding: 0 !important;
 }
 
+.main {
+  overflow-x: hidden;
+  background-color: var(--app-bg);
+}
+
+/* ---------- 通用卡片与标题 ---------- */
+.page-card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.page-desc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

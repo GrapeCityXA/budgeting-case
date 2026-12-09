@@ -1,26 +1,40 @@
 <template>
-    <el-row style="text-align:end;padding: 10px;border-bottom: 1px solid #ccc;">
-        <el-col :span="6" :push="16">
-            <el-button color="#95106b" v-if="budgetType == baseSetting.budgetType.sales && user == ADMIN"
-                @click="fillActualData">导入年度实际销售数据</el-button>
-            <el-button color="#95106b" @click="handleSubmitBudget">
-                {{ user == ADMIN ? '审核完毕' : '提交预算' }}
-            </el-button>
-        </el-col>
-    </el-row>
-    <el-dialog v-model="dialogVisible" title="签名" width="800px">
-        <vue-esign ref="esign" :height="300" :is-crop="true" :lineWidth="16" v-model:bgColor="bgColor"
-            :isClearBgColor="false" />
-        <template #footer>
-            <span class="dialog-footer">
-                <el-button @click="handleReset">清空画布</el-button>
-                <el-button type="primary" @click="handleGenerate">
-                    确认签名
-                </el-button>
-            </span>
-        </template>
-    </el-dialog>
+  <div class="fill-page">
+    <div class="fill-toolbar">
+      <div class="fill-toolbar__info">
+        <span class="fill-toolbar__title">{{ user == ADMIN ? '预算审核' : '预算填报' }}</span>
+        <el-tag size="small" effect="plain" type="info" disable-transitions>
+          {{ budgetType === baseSetting.budgetType.sales ? '销售预算' : '成本预算' }}
+        </el-tag>
+        <span class="fill-toolbar__meta">{{ user == ADMIN ? '管理员视角' : user + ' 部门' }}</span>
+        <span class="fill-toolbar__meta">任务 {{ id }}</span>
+      </div>
+      <div class="fill-toolbar__actions">
+        <el-button
+          v-if="budgetType == baseSetting.budgetType.sales && user == ADMIN"
+          plain
+          @click="fillActualData">导入年度实际销售数据</el-button>
+        <el-button type="primary" @click="handleSubmitBudget">
+          {{ user == ADMIN ? '审核完毕' : '提交预算' }}
+        </el-button>
+      </div>
+    </div>
+
     <div id="ss"></div>
+
+    <el-dialog v-model="dialogVisible" title="添加手写签名" width="800px" class="sign-dialog" align-center>
+      <vue-esign ref="esign" :height="300" :is-crop="true" :lineWidth="16" v-model:bgColor="bgColor"
+        :isClearBgColor="false" />
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="handleReset">清空画布</el-button>
+          <el-button type="primary" @click="handleGenerate">
+            确认签名
+          </el-button>
+        </span>
+      </template>
+    </el-dialog>
+  </div>
 </template>
 
 <script setup>
@@ -28,7 +42,7 @@ import { onMounted } from "vue"
 import { useRoute } from "vue-router"
 import vueEsign from 'vue-esign'
 import { addSignMenu, budgetFill, submitBudget, addHandWrite } from "../utils/common"
-import { ElButton, ElMessage } from "element-plus";
+import { ElMessage } from "element-plus";
 import baseSetting from "../config/baseSetting"
 import { ADMIN } from "../config/constantValue";
 import { getTwoArray } from "../utils/processData"
@@ -38,7 +52,6 @@ let spread = null
 let bgColor = ref("#F8F9F9")
 let dialogVisible = ref(false)
 let esign = ref(null)
-let mobileHref = ref('')
 const route = useRoute()
 const { budgetType, id, user } = route.query
 const initSpread = () => {
@@ -122,7 +135,7 @@ const fillActualData = () => {
     }
     spread.resumeCalcService()
     spread.resumePaint()
-    
+
 }
 
 
@@ -134,16 +147,56 @@ onMounted(() => {
 
 </script>
 
-<style lang="css">
+<style>
+.fill-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.fill-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 14px 28px;
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 4px rgba(31, 35, 41, 0.04);
+}
+
+.fill-toolbar__info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fill-toolbar__title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.fill-toolbar__meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.fill-toolbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fill-toolbar__actions .el-button + .el-button {
+    margin-left: 0;
+}
+
 #ss {
-    height: 90%;
-}
-
-button.el-button {
-    padding: 8px 12px;
-}
-
-button.el-button:hover {
-    color: #fff;
+    flex: 1;
+    min-height: 0;
 }
 </style>

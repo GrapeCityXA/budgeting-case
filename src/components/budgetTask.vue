@@ -1,60 +1,69 @@
 <template>
-   <el-row>
-    <el-col :span="6">预算类型</el-col>
-    <el-col :span="18">
+  <div class="task-page">
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">预算审核</h2>
+        <p class="page-desc">按预算类型查看任务进度，审核部门填报结果，或打印已完成的预算表。</p>
+      </div>
       <el-radio-group v-model="selectedBudgetType" @change="changeBudgetType">
-        <el-radio label="cost">成本预算</el-radio>
-        <el-radio label="sales">销售预算</el-radio>
-     </el-radio-group>
-    </el-col>
-  </el-row>
-  <el-table :data="tableData" stripe style="width: 100%">
-    <el-table-column prop="id" label="任务ID" width="180" />
-    <el-table-column prop="bindData.name" label="项目名称" width="180" />
-    <el-table-column v-if="selectedBudgetType==budgetType.cost" prop="bindData.customer" label="客户名称" width="180" />
-    <el-table-column prop="step" label="预算流程" width="100">
-      <template #default="scope">
-        <el-tag 
-          :type="scope.row.step == budgetStep.start ? 'info' : (scope.row.step == budgetStep.check ? 'warning' : 'success')"
-          disable-transitions>
-          {{ scope.row.step }}
-        </el-tag>
-      </template>
-    </el-table-column>
-    <el-table-column label="操作">
-      <template #default="scope">
-        <el-button
-          size="small"
-          type="primary"
-          v-if="scope.row.step==budgetStep.end"
-          plain
-          @click="showDetail(scope.row)"
-          >打印预算表</el-button>
-          <el-button v-if="scope.row.step==budgetStep.check" 
-          size="small"
-          type="warning"
-          plain
-           @click="handleCheck(scope.row)">
-            预算审核
-          </el-button>
-      </template>
-    </el-table-column>
-  </el-table>
-  <el-dialog
-    v-model="dialogVisible"
-    title="预算表详情"
-    destory-on-close
-    center
-    opened="initSpread"
-  >
-   <div>
-      <el-button color="#95106b" @click="printWorkbook">打印</el-button>
-   </div>
-    <div id="preview-ss">
+        <el-radio-button value="cost">成本预算</el-radio-button>
+        <el-radio-button value="sales">销售预算</el-radio-button>
+      </el-radio-group>
     </div>
-  </el-dialog>
+
+    <div class="page-card task-card">
+      <el-table :data="tableData" stripe style="width: 100%">
+        <el-table-column prop="id" label="任务编号" width="200" />
+        <el-table-column prop="bindData.name" label="项目名称" width="200" />
+        <el-table-column v-if="selectedBudgetType==budgetType.cost" prop="bindData.customer" label="客户名称" width="180" />
+        <el-table-column prop="step" label="预算流程" width="120">
+          <template #default="scope">
+            <el-tag
+              :type="scope.row.step == budgetStep.start ? 'info' : (scope.row.step == budgetStep.check ? 'warning' : 'success')"
+              disable-transitions>
+              {{ scope.row.step }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button
+              size="small"
+              type="primary"
+              v-if="scope.row.step==budgetStep.end"
+              plain
+              @click="showDetail(scope.row)"
+              >打印预算表</el-button>
+            <el-button v-if="scope.row.step==budgetStep.check"
+              size="small"
+              type="warning"
+              plain
+              @click="handleCheck(scope.row)">
+              预算审核
+            </el-button>
+          </template>
+        </el-table-column>
+        <template #empty>
+          <p class="table-empty">暂无预算任务，请先到「预算编制」中下发任务</p>
+        </template>
+      </el-table>
+    </div>
+
+    <el-dialog
+      v-model="dialogVisible"
+      title="预算表详情"
+      width="80%"
+      class="budget-dialog"
+      align-center
+    >
+      <div class="preview-toolbar">
+        <el-button type="primary" @click="printWorkbook">打印</el-button>
+      </div>
+      <div id="preview-ss"></div>
+    </el-dialog>
+  </div>
 </template>
-  
+
 <script setup>
 import { TaskData } from '../models';
 import baseSetting from '../config/baseSetting';
@@ -70,7 +79,7 @@ const selectedBudgetType = ref(budgetType.cost)
 let spread = null
 onMounted(async () => {
   // 默认查看成本预算数据
-  tableData.value = await TaskData.getList(selectedBudgetType.value) 
+  tableData.value = await TaskData.getList(selectedBudgetType.value)
 })
 
 const handleCheck = (rowInfo) => {
@@ -98,7 +107,7 @@ const initSpread = (rowInfo) => {
     }
     let {fileJson} = rowInfo
     spread.fromJSON(JSON.parse(fileJson))
-  },0)  
+  },0)
 }
 
 const printWorkbook = () => {
@@ -121,26 +130,51 @@ const printWorkbook = () => {
 }
 
 const changeBudgetType = async (value) => {
-  tableData.value = await TaskData.getList(value) 
+  tableData.value = await TaskData.getList(value)
   selectedBudgetType.value = value
 
 }
 
 
 </script>
+
 <style>
- #preview-ss{
-  height: 600px;
- }
- .el-row {
-  margin-left: 0;
-  padding: 20px 0;
-  font-size: 14px;
-  border-bottom: 1px solid #ccc;
-  
-}
-.el-row:first-child{
-  padding-left: 8px;
+.task-page {
+  padding: 24px 28px 40px;
+  min-height: 100%;
+  box-sizing: border-box;
 }
 
+.task-card {
+  padding: 8px 20px 20px;
+  overflow: hidden;
+}
+
+.task-card .el-table {
+  --el-table-header-bg-color: #fafafb;
+  --el-table-border-color: var(--border-color);
+  font-size: 14px;
+}
+
+.task-card .el-table th.el-table__cell {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.table-empty {
+  padding: 44px 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.preview-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+#preview-ss {
+  height: 62vh;
+}
 </style>
